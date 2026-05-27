@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenFit | Eco-Fitness Leipzig</title>
+    <style>
+        :root {
+            --bg-color: #1a1a1a;
+            --text-color: #f4f4f4;
+            --green-main: #4CAF50;
+            --green-hover: #45a049;
+            --card-bg: #2d2d2d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #111;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+
+        .logo span {
+            color: var(--green-main);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--green-main);
+        }
+
+        .hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(26, 26, 26, 0.8), rgba(26, 26, 26, 0.9)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop') center/cover;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 span {
+            color: var(--green-main);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            color: white;
+            background-color: var(--green-main);
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--green-hover);
+            transform: scale(1.05);
+        }
+
+        .concept {
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .concept h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .feature-box {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            width: 300px;
+            border-bottom: 4px solid var(--green-main);
+        }
+
+        .feature-box h3 {
+            color: var(--green-main);
+            margin-bottom: 15px;
+        }
+
+        .pricing {
+            padding: 80px 5%;
+            background-color: #111;
+            text-align: center;
+        }
+
+        .pricing h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+
+        .price-cards {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 40px 20px;
+            border-radius: 10px;
+            width: 300px;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card.premium {
+            border: 2px solid var(--green-main);
+            position: relative;
+        }
+
+        .card.premium::before {
+            content: 'Bestseller';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--green-main);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card .price {
+            font-size: 2.5rem;
+            color: var(--green-main);
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .card ul {
+            list-style: none;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .card ul li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .card ul li::before {
+            content: '✓';
+            color: var(--green-main);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0a0a0a;
+            padding: 40px 5%;
+            text-align: center;
+        }
+
+        footer p {
+            color: #888;
+            margin-top: 10px;
+        }
+
+        .highlight {
+            color: var(--green-main);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo" style="display: flex; align-items: center; gap: 10px;">
+    <img src="logo.png" alt="GreenFit Logo" style="height: 50px;">
+    Green<span>Fit</span>
+</div>
+        <nav>
+            <ul>
+                <li><a href="#konzept">Konzept</a></li>
+                <li><a href="#preise">Preise</a></li>
+                <li><a href="#kontakt">Standort</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Trainiere <span>nachhaltig</span>.<br>Trainiere bei uns.</h1>
+        <p>Leipzigs erstes Eco-Fitnessstudio. Produziere beim Training deinen eigenen Strom und spare bares Geld mit unserem Cashback-System.</p>
+        <a href="#preise" class="btn">Jetzt Mitglied werden</a>
+    </section>
+
+   
+    <section id="konzept" class="concept">
+        <h2>Warum GreenFit?</h2>
+        <div class="features">
+            <div class="feature-box">
+                <h3>Eco-Geräte</h3>
+                <p>Unsere SportsArt Cardio-Geräte wandeln deine Muskelkraft direkt in sauberen Strom um, der ins Studio-Netz eingespeist wird.</p>
+            </div>
+            <div class="feature-box">
+                <h3>Sweat for Discount</h3>
+                <p>Tracke deine Leistung per App! Wer im Monat mehr als 15 kWh Strom "erstrampelt", erhält im Folgemonat <span class="highlight">5,00 € Rabatt</span>.</p>
+            </div>
+            <div class="feature-box">
+                <h3>No-Plastic & Regional</h3>
+                <p>Nachhaltige Hygiene-Produkte, Handtuch-Service und regionale Kaffeebohnen in unserer exklusiven Chill-Zone.</p>
+            </div>
+        </div>
+    </section>
+
+   
+    <section id="preise" class="pricing">
+        <h2>Unsere Tarife</h2>
+        <div class="price-cards">
+            <!-- Тариф Студент -->
+            <div class="card">
+                <h3>Student Off-Peak</h3>
+                <div class="price">29,90 €</div>
+                <p>pro Monat (12 Monate)</p><br>
+                <ul>
+                    <li>Check-in bis 16:00 Uhr</li>
+                    <li>Geräte-Nutzung & Duschen</li>
+                    <li>Water-Flatrate</li>
+                    <li>Cashback-System inklusive</li>
+                </ul>
+                <button class="btn" onclick="alert('Danke für dein Interesse! Die Online-Anmeldung ist in Kürze verfügbar.')">Auswählen</button>
+            </div>
+
+            <!-- Тариф Преміум (Виділений) -->
+            <div class="card premium">
+                <h3>Green Premium</h3>
+                <div class="price">54,90 €</div>
+                <p>pro Monat (12 Monate)</p><br>
+                <ul>
+                    <li>24/7 Zugang</li>
+                    <li>Inklusive aller Kurse (Yoga, Pilates)</li>
+                    <li>Sauna-Nutzung</li>
+                    <li>1 Gratis-Protein-Shake pro Woche</li>
+                </ul>
+                <button class="btn" onclick="alert('Perfekte Wahl! Die Online-Anmeldung startet bald.')">Auswählen</button>
+            </div>
+
+            <!-- Тариф Флекс -->
+            <div class="card">
+                <h3>Flex-Tarif</h3>
+                <div class="price">69,90 €</div>
+                <p>monatlich kündbar</p><br>
+                <ul>
+                    <li>Maximale Flexibilität</li>
+                    <li>Alle Premium-Vorteile inklusive</li>
+                    <li>Keine lange Vertragsbindung</li>
+                </ul>
+                <button class="btn" onclick="alert('Volle Flexibilität! Anmeldung demnächst möglich.')">Auswählen</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Підвал сайту -->
+    <footer id="kontakt">
+        <h2>Green<span>Fit</span> Leipzig</h2>
+        <p>Gutenbergstraße 25, 04178 Leipzig-Plagwitz</p>
+        <p>Kontakt: info@greenfit-leipzig.de</p>
+        <p>&copy; 2026 GreenFit GmbH. Alle Rechte vorbehalten.</p>
+    </footer>
+
+    
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
